@@ -6,7 +6,7 @@
 (*   By: Leka Uïla <liam.flandrinck.58@gmail.com    +#+  +:+       +#+        *)
 (*                                                +#+#+#+#+#+   +#+           *)
 (*   Created: 2026/02/04 14:41:20 by Leka Uïla         #+#    #+#             *)
-(*   Updated: 2026/08/21 18:20:20 by Leka Uïla        ###   ########.fr       *)
+(*   Updated: 2026/12/08 15:01:55 by Leka Uïla        ###   ########.fr       *)
 (*                                                                            *)
 (* ************************************************************************** *)
 
@@ -16,124 +16,124 @@ let%client game_running = ref false
 
 
 let%shared button =
-  Eliom_content.Html.D.button
+  Eliom.Content.Html.D.button
     ~a:[
-      Eliom_content.Html.D.a_id "start_button";
+      Eliom.Content.Html.D.a_id "start_button";
 
     ]
     [
-      Eliom_content.Html.D.txt "Star Game"
+      Eliom.Content.Html.D.txt "Star Game"
 
     ]
 
 let%shared svg_elt =
-  Eliom_content.Html.D.svg
+  Eliom.Content.Html.D.svg
     ~a:[
-      Eliom_content.Svg.D.a_id "mon_svg";
-      Eliom_content.Svg.D.a_width (80., Some `Percent);
-      Eliom_content.Svg.D.a_viewBox (0., 0., GameInfo.width, GameInfo.height);
+      Eliom.Content.Svg.D.a_id "mon_svg";
+      Eliom.Content.Svg.D.a_width (80., Some `Percent);
+      Eliom.Content.Svg.D.a_viewBox (0., 0., GameInfo.width, GameInfo.height);
     ]
     [
       (*BACKGROUND*)
-      Eliom_content.Svg.D.image
+      Eliom.Content.Svg.D.image
         ~a:[
-          Eliom_content.Svg.D.a_x (0., Some `Px);
-          Eliom_content.Svg.D.a_y (GameInfo.river_height, Some `Px);
-          Eliom_content.Svg.D.a_width (GameInfo.width , Some `Px);
-          Eliom_content.Svg.D.a_height (GameInfo.height -. GameInfo.hospital_height -. GameInfo.river_height, Some `Px);
-          Eliom_content.Svg.D.a_href "./img/grass4.png";  
-          Eliom_content.Svg.D.a_preserveAspectRatio "xMidYMid slice";
+          Eliom.Content.Svg.D.a_x (0., Some `Px);
+          Eliom.Content.Svg.D.a_y (GameInfo.river_height, Some `Px);
+          Eliom.Content.Svg.D.a_width (GameInfo.width , Some `Px);
+          Eliom.Content.Svg.D.a_height (GameInfo.height -. GameInfo.hospital_height -. GameInfo.river_height, Some `Px);
+          Eliom.Content.Svg.D.a_href (Eliom.Content.Xml.uri_of_string "./img/grass4.png");  
+          Eliom.Content.Svg.D.a_preserveAspectRatio "xMidYMid slice";
         ]
         [];
     (*WATER PART*)
 
-      Eliom_content.Svg.D.rect (*in case img not loading*)
+      Eliom.Content.Svg.D.rect (*in case img not loading*)
         ~a:[
-          Eliom_content.Svg.D.a_x (0., Some `Px);
-          Eliom_content.Svg.D.a_y (0., Some `Px);
-          Eliom_content.Svg.D.a_width (GameInfo.river_width, Some `Px);
-          Eliom_content.Svg.D.a_height (GameInfo.river_height, Some `Px);
-          Eliom_content.Svg.D.a_fill (`Color ("blue", None));
+          Eliom.Content.Svg.D.a_x (0., Some `Px);
+          Eliom.Content.Svg.D.a_y (0., Some `Px);
+          Eliom.Content.Svg.D.a_width (GameInfo.river_width, Some `Px);
+          Eliom.Content.Svg.D.a_height (GameInfo.river_height, Some `Px);
+          Eliom.Content.Svg.D.a_fill (`Color ("blue", None));
         ]
         [];
         
-      Eliom_content.Svg.D.image
+      Eliom.Content.Svg.D.image
         ~a:[
-          Eliom_content.Svg.D.a_x (0., Some `Px);
-          Eliom_content.Svg.D.a_y (GameInfo.river_height -. 200., Some `Px);
-          Eliom_content.Svg.D.a_width (200., Some `Px);
-          Eliom_content.Svg.D.a_height (200., Some `Px);
-          Eliom_content.Svg.D.a_href "./img/tile_water_2.gif";
+          Eliom.Content.Svg.D.a_x (0., Some `Px);
+          Eliom.Content.Svg.D.a_y (GameInfo.river_height -. 200., Some `Px);
+          Eliom.Content.Svg.D.a_width (200., Some `Px);
+          Eliom.Content.Svg.D.a_height (200., Some `Px);
+          Eliom.Content.Svg.D.a_href (Eliom.Content.Xml.uri_of_string "./img/tile_water_2.gif");
         ]
         [];
-              Eliom_content.Svg.D.image
+              Eliom.Content.Svg.D.image
         ~a:[
-          Eliom_content.Svg.D.a_x (200., Some `Px);
-          Eliom_content.Svg.D.a_y (GameInfo.river_height -. 200., Some `Px);
-          Eliom_content.Svg.D.a_width (200., Some `Px);
-          Eliom_content.Svg.D.a_height (200., Some `Px);
-          Eliom_content.Svg.D.a_href "./img/tile_water_2.gif";
+          Eliom.Content.Svg.D.a_x (200., Some `Px);
+          Eliom.Content.Svg.D.a_y (GameInfo.river_height -. 200., Some `Px);
+          Eliom.Content.Svg.D.a_width (200., Some `Px);
+          Eliom.Content.Svg.D.a_height (200., Some `Px);
+          Eliom.Content.Svg.D.a_href (Eliom.Content.Xml.uri_of_string "./img/tile_water_2.gif");
         ]
         [];
-              Eliom_content.Svg.D.image
+              Eliom.Content.Svg.D.image
         ~a:[
-          Eliom_content.Svg.D.a_x (400., Some `Px);
-          Eliom_content.Svg.D.a_y (GameInfo.river_height -. 200., Some `Px);
-          Eliom_content.Svg.D.a_width (200., Some `Px);
-          Eliom_content.Svg.D.a_height (200., Some `Px);
-          Eliom_content.Svg.D.a_href "./img/tile_water_2.gif";
+          Eliom.Content.Svg.D.a_x (400., Some `Px);
+          Eliom.Content.Svg.D.a_y (GameInfo.river_height -. 200., Some `Px);
+          Eliom.Content.Svg.D.a_width (200., Some `Px);
+          Eliom.Content.Svg.D.a_height (200., Some `Px);
+          Eliom.Content.Svg.D.a_href (Eliom.Content.Xml.uri_of_string "./img/tile_water_2.gif");
         ]
         [];
-              Eliom_content.Svg.D.image
+              Eliom.Content.Svg.D.image
         ~a:[
-          Eliom_content.Svg.D.a_x (600., Some `Px);
-          Eliom_content.Svg.D.a_y (GameInfo.river_height -. 200., Some `Px);
-          Eliom_content.Svg.D.a_width (200., Some `Px);
-          Eliom_content.Svg.D.a_height (200., Some `Px);
-          Eliom_content.Svg.D.a_href "./img/tile_water_2.gif";
+          Eliom.Content.Svg.D.a_x (600., Some `Px);
+          Eliom.Content.Svg.D.a_y (GameInfo.river_height -. 200., Some `Px);
+          Eliom.Content.Svg.D.a_width (200., Some `Px);
+          Eliom.Content.Svg.D.a_height (200., Some `Px);
+          Eliom.Content.Svg.D.a_href (Eliom.Content.Xml.uri_of_string "./img/tile_water_2.gif");
         ]
         [];
-              Eliom_content.Svg.D.image
+              Eliom.Content.Svg.D.image
         ~a:[
-          Eliom_content.Svg.D.a_x (800., Some `Px);
-          Eliom_content.Svg.D.a_y (GameInfo.river_height -. 200., Some `Px);
-          Eliom_content.Svg.D.a_width (200., Some `Px);
-          Eliom_content.Svg.D.a_height (200., Some `Px);
-          Eliom_content.Svg.D.a_href "./img/tile_water_2.gif";
+          Eliom.Content.Svg.D.a_x (800., Some `Px);
+          Eliom.Content.Svg.D.a_y (GameInfo.river_height -. 200., Some `Px);
+          Eliom.Content.Svg.D.a_width (200., Some `Px);
+          Eliom.Content.Svg.D.a_height (200., Some `Px);
+          Eliom.Content.Svg.D.a_href (Eliom.Content.Xml.uri_of_string "./img/tile_water_2.gif");
         ]
         [];
 
       (*Hospital*)
-      Eliom_content.Svg.D.rect
+      Eliom.Content.Svg.D.rect
         ~a:[
-          Eliom_content.Svg.D.a_x (0., Some `Px);
-          Eliom_content.Svg.D.a_y (GameInfo.height -. GameInfo.hospital_height, Some `Px);
-          Eliom_content.Svg.D.a_width (GameInfo.hospital_width, Some `Px);
-          Eliom_content.Svg.D.a_height (GameInfo.hospital_height, Some `Px);
-          Eliom_content.Svg.D.a_fill (`Color ("white", None));
+          Eliom.Content.Svg.D.a_x (0., Some `Px);
+          Eliom.Content.Svg.D.a_y (GameInfo.height -. GameInfo.hospital_height, Some `Px);
+          Eliom.Content.Svg.D.a_width (GameInfo.hospital_width, Some `Px);
+          Eliom.Content.Svg.D.a_height (GameInfo.hospital_height, Some `Px);
+          Eliom.Content.Svg.D.a_fill (`Color ("white", None));
         ]
         [];
 
-              Eliom_content.Svg.D.image
+              Eliom.Content.Svg.D.image
         ~a:[
-          Eliom_content.Svg.D.a_x (0., Some `Px);
-          Eliom_content.Svg.D.a_y (GameInfo.height -. GameInfo.hospital_height, Some `Px);
-          Eliom_content.Svg.D.a_width (GameInfo.hospital_width, Some `Px);
-          Eliom_content.Svg.D.a_height (GameInfo.hospital_height, Some `Px);
-          Eliom_content.Svg.D.a_preserveAspectRatio "none";
-          Eliom_content.Svg.D.a_href "./img/hospital2.png";
+          Eliom.Content.Svg.D.a_x (0., Some `Px);
+          Eliom.Content.Svg.D.a_y (GameInfo.height -. GameInfo.hospital_height, Some `Px);
+          Eliom.Content.Svg.D.a_width (GameInfo.hospital_width, Some `Px);
+          Eliom.Content.Svg.D.a_height (GameInfo.hospital_height, Some `Px);
+          Eliom.Content.Svg.D.a_preserveAspectRatio "none";
+          Eliom.Content.Svg.D.a_href (Eliom.Content.Xml.uri_of_string "./img/hospital2.png");
         ]
         [];
       (*Other*)
 
-        Eliom_content.Svg.D.text
+        Eliom.Content.Svg.D.text
           ~a:[
-            Eliom_content.Svg.D.a_id "game_over_text";
-            Eliom_content.Svg.D.a_x_list [ (220., Some `Px) ];
-            Eliom_content.Svg.D.a_y_list [ (270., Some `Px) ];
-            Eliom_content.Svg.D.a_font_size "102px";
+            Eliom.Content.Svg.D.a_id "game_over_text";
+            Eliom.Content.Svg.D.a_x_list [ (220., Some `Px) ];
+            Eliom.Content.Svg.D.a_y_list [ (270., Some `Px) ];
+            Eliom.Content.Svg.D.a_font_size "102px";
           ]
-          [Eliom_content.Svg.D.txt "Game Over"]
+          [Eliom.Content.Svg.D.txt "Game Over"]
     ]
   
 

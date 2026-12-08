@@ -6,11 +6,11 @@
 (*   By: Leka Uïla <liam.flandrinck.58@gmail.com    +#+  +:+       +#+        *)
 (*                                                +#+#+#+#+#+   +#+           *)
 (*   Created: 2026/02/03 16:55:37 by Leka Uïla         #+#    #+#             *)
-(*   Updated: 2026/06/19 12:38:08 by Leka Uïla        ###   ########.fr       *)
+(*   Updated: 2026/12/08 14:54:10 by Leka Uïla        ###   ########.fr       *)
 (*                                                                            *)
 (* ************************************************************************** *)
 
-module Echd = Eliom_content.Html.D
+module Echd = Eliom.Content.Html.D
 
 let page svg_elt button =
   (Echd.html 
@@ -20,7 +20,7 @@ let page svg_elt button =
       [Echd.css_link
         ~uri:
           (Echd.make_uri
-            ~service:(Eliom_service.static_dir ())
+            ~service:(Eliom.Service.static_dir ())
               ["css"; "h42n42.css"]
           )
         ()
