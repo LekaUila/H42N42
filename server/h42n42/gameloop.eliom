@@ -6,7 +6,7 @@
 (*   By: Leka Uïla <liam.flandrinck.58@gmail.com    +#+  +:+       +#+        *)
 (*                                                +#+#+#+#+#+   +#+           *)
 (*   Created: 2026/08/18 14:48:44 by lflandri          #+#    #+#             *)
-(*   Updated: 2026/08/21 18:36:46 by Leka Uïla        ###   ########.fr       *)
+(*   Updated: 2026/12/11 15:15:21 by Leka Uïla        ###   ########.fr       *)
 (*                                                                            *)
 (* ************************************************************************** *)
 
@@ -117,7 +117,7 @@ let%client start_game next_sprite mouse_coor_x mouse_coor_y mouse_holding time_b
               )
               else
               (
-                if !mouse_holding == 1 &&
+                if !mouse_holding == 1 && (hd.status != 3 && hd.status != 2) &&
                   !mouse_coor_x < hd.coord.x +. (hd.width) && hd.coord.x < !mouse_coor_x &&
                   !mouse_coor_y < hd.coord.y +. (hd.height) && hd.coord.y < !mouse_coor_y then
                 ( (* creek captured *)
@@ -132,19 +132,25 @@ let%client start_game next_sprite mouse_coor_x mouse_coor_y mouse_holding time_b
                 (
                   let new_death_time = if hd.status != 0 then hd.death_time + 1 else 0 in
                   let new_status =
-                    if hd.death_time >= GameInfo.max_death_time then
+                    let death_time_max = if (hd.status == 1) then GameInfo.max_death_time_seek else (if (hd.status == 2) then GameInfo.max_death_time_mean else GameInfo.max_death_time_berserk)
+                    in
+                    if hd.death_time >= death_time_max then
                       (
                         hd.elt##setAttribute (Js_of_ocaml.Js.string "transform") (Js_of_ocaml.Js.string ("rotate(180 " ^ (string_of_int (int_of_float (hd.coord.x +. (hd.width /. 2.)))) ^ " " ^ (string_of_int (int_of_float (hd.coord.y +. (hd.height /. 2.)))) ^  ")"));
                         4
+                      )
+                    else if hd.status == 1 && new_death_time mod 400 == 0 then
+                      (
+                        match Random.int 10 with
+                        | 9 -> 3
+                        | 8 -> 2
+                        | _ -> 1
                       )
                     else
                       (
                         if hd.coord.y < GameInfo.river_height && hd.status == 0 then
                           (
-                            match Random.int 10 with
-                            | 9 -> 3
-                            | 8 -> 2
-                            | _ -> 1
+                            1
                           )
                         else if hd.status == 0 then
                           (
@@ -160,12 +166,7 @@ let%client start_game next_sprite mouse_coor_x mouse_coor_y mouse_holding time_b
                                   then 1
                                   else findtouchingcreek x y tl
                             in if findtouchingcreek hd.coord.x hd.coord.y listsafe == 1 && Random.int 100 < GameInfo.contamination_rate then
-                                  (
-                                    match Random.int 10 with
-                                    | 9 -> 3
-                                    | 8 -> 2
-                                    | _ -> 1
-                                  )
+                                  1
                               else hd.status
                           )
                         else hd.status
@@ -173,7 +174,7 @@ let%client start_game next_sprite mouse_coor_x mouse_coor_y mouse_holding time_b
                   in
                   let speed = match new_status with
                               | 3 -> 0.85
-                              | 2 -> 2.
+                              | 2 -> 0.85
                               | 1 -> 0.85
                               | _ -> 1.
                   in
@@ -222,10 +223,21 @@ let%client start_game next_sprite mouse_coor_x mouse_coor_y mouse_holding time_b
                             (hd.direction.y);
                         )
                   in
-                  let new_width = if hd.status == 3 then (if hd.width < float_of_int (GameInfo.creek_width * 4) then hd.width *. 1.001 else hd.width)
-                                  else if hd.status == 0 then (if hd.width > float_of_int (GameInfo.creek_width) then hd.width *. 0.999 else hd.width) else hd.width in 
-                  let new_height = if hd.status == 3 then (if hd.height < float_of_int (GameInfo.creek_height * 4) then hd.height *. 1.001 else hd.height)
-                                  else if hd.status == 0 then (if hd.height > float_of_int (GameInfo.creek_height) then hd.height *. 0.999 else hd.height) else hd.height in 
+                  (*
+                  formule d'augmentation de taille :
+                  conserver un taux d'augmentation de A sur une durée T, avec une nouvelle fréquence d'augmentation toutes les t secondes :
+
+                    x=(1+A)^(t/T)-1
+
+                  pour une augmentation de 10% en 10 seconde, il faut multiplier par 1.00023863 toutes les 0.025s
+
+                  x=(1+0.10)^(10/400)-1
+                  x=0.00023863
+                  *)
+                  let new_width = if hd.status == 3 then (if hd.width < float_of_int (GameInfo.creek_width * 4) then hd.width *. 1.00023863 else hd.width)
+                                   else hd.width in 
+                  let new_height = if hd.status == 3 then (if hd.height < float_of_int (GameInfo.creek_height * 4) then hd.height *. 1.00023863 else hd.height)
+                                   else hd.height in 
                   let new_x_coor = hd.coord.x +. (new_x_dir *. speed *. !speed_mul) in
                   let new_y_coor = hd.coord.y +. (new_y_dir *. speed *. !speed_mul) in
                   hd.elt##setAttribute (Js_of_ocaml.Js.string "x") (Js_of_ocaml.Js.string (string_of_int (int_of_float new_x_coor)));

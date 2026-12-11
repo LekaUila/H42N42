@@ -6,7 +6,7 @@
 (*   By: Leka Uïla <liam.flandrinck.58@gmail.com    +#+  +:+       +#+        *)
 (*                                                +#+#+#+#+#+   +#+           *)
 (*   Created: 2026/08/18 14:52:33 by lflandri          #+#    #+#             *)
-(*   Updated: 2026/08/21 18:36:52 by Leka Uïla        ###   ########.fr       *)
+(*   Updated: 2026/12/11 14:04:42 by Leka Uïla        ###   ########.fr       *)
 (*                                                                            *)
 (* ************************************************************************** *)
 
@@ -26,7 +26,9 @@ let%client contamination_rate = 2 (*rate can't be float*)
 let%client initial_time_before_spawn = 200 (*200 = 5s*)
 let%client minimal_time_before_spawn = 50 (*50 = 1.25s*)
 let%client max_grab_time = 50 (*50 = 1.25s*)
-let%client max_death_time = 1800 (*1800 = 45s*)
+let%client max_death_time_seek = 7200 (*7200 = 180s*)
+let%client max_death_time_mean = 2400 (*2400 = 60s*)
+let%client max_death_time_berserk = 6000 (*6000 = 150s*)
 let%client nb_starting_creek = 10
 
 
