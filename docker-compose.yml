@@ -1,5 +1,6 @@
 services:
   app:
+    image: h42n42-app
     build:
       context: ./server
       dockerfile: Dockerfile
